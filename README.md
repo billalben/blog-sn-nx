@@ -54,9 +54,10 @@ Create a `.env.local` file at the project root:
 ```bash
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
 NEXT_PUBLIC_SANITY_DATASET=production
+SANITY_REVALIDATE_SECRET=your_random_webhook_secret
 ```
 
-You can find your project ID in `sanity/sanity.config.ts` (or the Sanity dashboard). The `NEXT_PUBLIC_` prefix is intentional — these values are public and available in both server and client code.
+You can find your project ID in `sanity/sanity.config.ts` (or the Sanity dashboard). The `NEXT_PUBLIC_` prefix is intentional — these values are public and available in both server and client code. `SANITY_REVALIDATE_SECRET` must match the secret configured on the Sanity webhook (see [On-demand revalidation](#on-demand-revalidation)).
 
 ### Run the blog
 
@@ -129,6 +130,26 @@ Open [http://localhost:3333](http://localhost:3333). The studio is a pnpm worksp
 - `getAllSlugs()` feeds `generateStaticParams` to prerender every post at build time.
 
 Both the listing and detail pages set `export const revalidate = 600`, so ISR refreshes content every 10 minutes without a rebuild. Sanity images are served from `cdn.sanity.io` via the `urlFor()` helper.
+
+Queries are also tagged with `blog`, so content changes can be pushed instantly via a webhook instead of waiting for the 10-minute window.
+
+## On-demand revalidation
+
+`app/api/revalidate/route.ts` validates a Sanity webhook request with `parseBody` and calls `revalidateTag("blog")`, which busts every cached `client.fetch` tagged with `blog`.
+
+To wire it up in the Sanity dashboard (**API → Webhooks → Create webhook**):
+
+| Field      | Value                                        |
+| ---------- | -------------------------------------------- |
+| URL        | `https://your-domain.com/api/revalidate`     |
+| Method     | `POST`                                       |
+| Dataset    | Your dataset                                 |
+| Trigger on | Create, Update, Delete                       |
+| Filter     | `_type == "blog"`                            |
+| Projection | `{_type}`                                    |
+| Secret     | Same value as `SANITY_REVALIDATE_SECRET`     |
+
+The handler returns `401` for a bad signature, `400` for a missing `_type`, and `500` if the secret is not configured.
 
 ## Deployment
 

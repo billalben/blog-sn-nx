@@ -1,6 +1,15 @@
+import { cache } from "react";
 import { client } from "@/lib/sanity";
 import { groq } from "next-sanity";
 import type { FullBlog, SimpleBlogCard } from "@/lib/types";
+
+export const BLOG_TAG = "blog";
+
+const REVALIDATE_SECONDS = 600;
+
+const fetchOptions = {
+  next: { revalidate: REVALIDATE_SECONDS, tags: [BLOG_TAG] },
+};
 
 const blogPostsQuery = groq`*[_type == "blog"] | order(coalesce(publishedAt, _createdAt) desc) {
   title,
@@ -24,13 +33,14 @@ const blogSlugsQuery = groq`*[_type == "blog" && defined(slug.current)] {
 }`;
 
 export async function getAllPosts(): Promise<SimpleBlogCard[]> {
-  return client.fetch<SimpleBlogCard[]>(blogPostsQuery);
+  return client.fetch<SimpleBlogCard[]>(blogPostsQuery, {}, fetchOptions);
 }
 
-export async function getPostBySlug(slug: string): Promise<FullBlog | null> {
-  return client.fetch<FullBlog | null>(blogBySlugQuery, { slug });
-}
+export const getPostBySlug = cache(
+  async (slug: string): Promise<FullBlog | null> =>
+    client.fetch<FullBlog | null>(blogBySlugQuery, { slug }, fetchOptions),
+);
 
 export async function getAllSlugs(): Promise<{ slug: string }[]> {
-  return client.fetch<{ slug: string }[]>(blogSlugsQuery);
+  return client.fetch<{ slug: string }[]>(blogSlugsQuery, {}, fetchOptions);
 }

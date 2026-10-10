@@ -6,7 +6,7 @@ import {
 import { env } from "@/lib/env";
 
 export const client = createClient({
-  apiVersion: "2023-05-03",
+  apiVersion: "2026-10-10",
   dataset: env.NEXT_PUBLIC_SANITY_DATASET,
   projectId: env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   useCdn: false,
