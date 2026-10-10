@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
@@ -58,13 +57,11 @@ export default async function BlogArticle({
         </span>
       </h1>
 
-      <Image
+      <img
         src={urlFor(data.titleImage).width(800).height(800).url()}
         width={800}
         height={800}
-        sizes="(min-width: 768px) 800px, 100vw"
         alt="Title Image"
-        priority
         className="mt-6 md:mt-8 rounded-lg border mx-auto"
       />
 

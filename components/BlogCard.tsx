@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,13 +8,12 @@ import type { SimpleBlogCard } from "@/lib/types";
 export default function BlogCard({ post }: { post: SimpleBlogCard }) {
   return (
     <Card>
-      <Image
+      <img
         src={urlFor(post.titleImage).width(500).height(500).url()}
         alt={post.title}
         width={500}
         height={500}
-        sizes="(min-width: 640px) 50vw, 100vw"
-        className="mx-auto h-50 rounded-t-lg object-cover"
+        className="mx-auto h-50 w-full rounded-t-lg object-cover"
       />
 
       <CardContent className="mt-5">
