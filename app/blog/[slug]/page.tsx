@@ -27,10 +27,33 @@ export async function generateMetadata({
 
   const title = post?.title ?? titleFromSlug;
   const description = post?.smallDescription ?? title;
+  const path = `/blog/${slug}`;
+  const image = post?.titleImage
+    ? imageUrl(post.titleImage, 1200, 630)
+    : undefined;
 
   return {
     title,
     description,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      type: "article",
+      url: path,
+      title,
+      description,
+      publishedTime: post?.publishedAt,
+      images: image
+        ? [{ url: image, alt: post?.titleImage?.alt ?? title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 
