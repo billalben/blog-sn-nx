@@ -2,15 +2,15 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/date";
-import { urlFor } from "@/lib/sanity";
+import { imageUrl } from "@/lib/sanity";
 import type { SimpleBlogCard } from "@/lib/types";
 
 export default function BlogCard({ post }: { post: SimpleBlogCard }) {
   return (
     <Card>
       <img
-        src={urlFor(post.titleImage).width(500).height(500).url()}
-        alt={post.title}
+        src={imageUrl(post.titleImage, 500, 500)}
+        alt={post.titleImage?.alt ?? post.title}
         width={500}
         height={500}
         className="mx-auto h-50 w-full rounded-t-lg object-cover"
@@ -27,7 +27,7 @@ export default function BlogCard({ post }: { post: SimpleBlogCard }) {
           {post.smallDescription}
         </p>
         <p className="mt-2 text-right text-xs font-semibold text-gray-600 dark:text-gray-300">
-          {formatDate(post._updatedAt, "MMM D, YYYY")}
+          {formatDate(post.publishedAt, "MMM D, YYYY")}
         </p>
         <Button
           className="mt-7 w-full"

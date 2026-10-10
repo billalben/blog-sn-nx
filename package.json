@@ -12,7 +12,9 @@
   "dependencies": {
     "@base-ui/react": "^1.7.0",
     "@portabletext/react": "^8.0.1",
+    "@sanity/code-input": "^7.3.10",
     "@sanity/image-url": "^2.1.1",
+    "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
@@ -24,7 +26,8 @@
     "react-dom": "^19.2.8",
     "sanity": "^6.11.0",
     "styled-components": "^6.1.15",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

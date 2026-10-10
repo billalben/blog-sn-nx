@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PortableText } from "@portabletext/react";
+import PortableText from "@/components/PortableText";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
-import { urlFor } from "@/lib/sanity";
+import { imageUrl } from "@/lib/sanity";
 import type { FullBlog } from "@/lib/types";
 
 export const revalidate = 600;
@@ -58,15 +58,15 @@ export default async function BlogArticle({
       </h1>
 
       <img
-        src={urlFor(data.titleImage).width(800).height(800).url()}
+        src={imageUrl(data.titleImage, 800, 800)}
         width={800}
         height={800}
-        alt="Title Image"
+        alt={data.titleImage?.alt ?? data.title}
         className="mt-6 md:mt-8 rounded-lg border mx-auto"
       />
 
       <p className="mt-6 md:mt-8 text-center text-gray-600 dark:text-gray-300">
-        {formatDate(data._updatedAt, "ddd, MMM D, YYYY h:mm A")}
+        {formatDate(data.publishedAt, "ddd, MMM D, YYYY h:mm A")}
       </p>
 
       <div className="prose prose-blue prose-md sm:prose-lg dark:prose-invert prose-li:marker:text-primary prose-a:text-primary my-10">

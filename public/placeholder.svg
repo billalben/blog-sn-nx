@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-label="No image available">
+  <rect width="500" height="500" fill="#e5e7eb" />
+  <g fill="#9ca3af">
+    <path d="M250 150c-55 0-100 45-100 100s45 100 100 100 100-45 100-100-45-100-100-100zm0 40a60 60 0 1 1 0 120 60 60 0 0 1 0-120z" />
+    <circle cx="180" cy="180" r="16" />
+    <path d="M120 340l70-70 50 50 60-60 80 80v20H120z" />
+  </g>
+</svg>
