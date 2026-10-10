@@ -295,11 +295,14 @@ export type BlogSlugsQueryResult = Array<{
 }>;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '*[_type == "blog"] | order(coalesce(publishedAt, _createdAt) desc) {\n  title,\n  smallDescription,\n  "slug": slug.current,\n  titleImage,\n  "publishedAt": coalesce(publishedAt, _createdAt)\n}': BlogPostsQueryResult;
     '*[_type == "blog" && slug.current == $slug] {\n  "slug": slug.current,\n  title,\n  smallDescription,\n  content,\n  titleImage,\n  "publishedAt": coalesce(publishedAt, _createdAt)\n}[0]': BlogBySlugQueryResult;
     '*[_type == "blog" && defined(slug.current)] {\n  "slug": slug.current\n}': BlogSlugsQueryResult;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }
