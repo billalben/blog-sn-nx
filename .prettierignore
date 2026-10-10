@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+build
+sanity
+lib/sanity.types.ts
+pnpm-lock.yaml
+*.tsbuildinfo

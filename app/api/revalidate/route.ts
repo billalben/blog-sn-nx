@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
-import { BLOG_TAG } from "@/lib/blog";
+import { BLOG_TAG } from "@/lib/constants";
 import { env } from "@/lib/env";
 
 type WebhookPayload = {
@@ -23,7 +23,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (!body?._type) {
-      return NextResponse.json({ message: "Bad Request", body }, { status: 400 });
+      return NextResponse.json(
+        { message: "Bad Request", body },
+        { status: 400 },
+      );
     }
 
     revalidateTag(BLOG_TAG, "max");

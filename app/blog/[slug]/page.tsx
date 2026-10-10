@@ -72,10 +72,10 @@ export default async function BlogArticle({
   return (
     <div className="mt-6 md:mt-8">
       <h1>
-        <span className="block text-center text-base font-semibold uppercase tracking-wide text-primary">
+        <span className="text-primary block text-center text-base font-semibold tracking-wide uppercase">
           Billal Benz - Blog
         </span>
-        <span className="mt-2 block text-center text-3xl font-bold leading-8 tracking-tight sm:text-4xl">
+        <span className="mt-2 block text-center text-3xl leading-8 font-bold tracking-tight sm:text-4xl">
           {data.title}
         </span>
       </h1>
@@ -85,15 +85,15 @@ export default async function BlogArticle({
         width={800}
         height={800}
         alt={data.titleImage?.alt ?? data.title}
-        className="mt-6 md:mt-8 rounded-lg border mx-auto"
+        className="mx-auto mt-6 rounded-lg border md:mt-8"
       />
 
-      <p className="mt-6 md:mt-8 text-center text-gray-600 dark:text-gray-300">
+      <p className="text-muted-foreground mt-6 text-center md:mt-8">
         {formatDate(data.publishedAt, "ddd, MMM D, YYYY h:mm A")}
       </p>
 
       <div className="prose prose-blue prose-md sm:prose-lg dark:prose-invert prose-li:marker:text-primary prose-a:text-primary my-10">
-        <PortableText value={data.content} />
+        <PortableText value={data.content ?? []} />
       </div>
     </div>
   );

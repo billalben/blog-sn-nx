@@ -15,7 +15,7 @@ const components: PortableTextComponents = {
       />
     ),
     code: ({ value }) => (
-      <pre className="my-6 overflow-x-auto rounded-lg bg-muted p-4 text-sm">
+      <pre className="bg-muted my-6 overflow-x-auto rounded-lg p-4 text-sm">
         <code>{value.code}</code>
       </pre>
     ),
@@ -28,7 +28,7 @@ const components: PortableTextComponents = {
       return (
         <a
           href={href}
-          className="font-medium text-primary underline underline-offset-4"
+          className="text-primary font-medium underline underline-offset-4"
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noreferrer noopener" : undefined}
         >

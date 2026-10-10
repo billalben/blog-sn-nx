@@ -8,8 +8,8 @@ export default defineConfig({
   name: 'default',
   title: 'my-blog',
 
-  projectId: 'ifuxs1xu',
-  dataset: 'production',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
+  dataset: process.env.SANITY_STUDIO_DATASET ?? 'production',
 
   plugins: [structureTool(), visionTool(), codeInput()],
 

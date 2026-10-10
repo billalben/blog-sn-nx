@@ -21,17 +21,17 @@ export default function BlogCard({ post }: { post: SimpleBlogCard }) {
           {post.title}
         </h3>
         <p
-          className="mt-2 line-clamp-3 text-sm text-gray-600 dark:text-gray-300"
-          title={post.smallDescription}
+          className="text-muted-foreground mt-2 line-clamp-3 text-sm"
+          title={post.smallDescription ?? undefined}
         >
           {post.smallDescription}
         </p>
-        <p className="mt-2 text-right text-xs font-semibold text-gray-600 dark:text-gray-300">
+        <p className="text-muted-foreground mt-2 text-right text-xs font-semibold">
           {formatDate(post.publishedAt, "MMM D, YYYY")}
         </p>
         <Button
           className="mt-7 w-full"
-          render={<Link href={`/blog/${post.currentSlug}`} />}
+          render={<Link href={`/blog/${post.slug}`} />}
           nativeButton={false}
         >
           Read More

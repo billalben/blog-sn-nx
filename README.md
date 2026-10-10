@@ -22,17 +22,17 @@ A modern, server-rendered blog powered by **Next.js 16** and **Sanity Studio v6*
 
 ## Tech Stack
 
-| Technology                     | Role                                                            |
-| ------------------------------ | --------------------------------------------------------------- |
-| [Next.js 16](https://nextjs.org) | App Router, static generation (SSG) with ISR, Turbopack       |
-| [React 19](https://react.dev)   | UI runtime                                                     |
-| [Sanity Studio v6](https://www.sanity.io) | Headless CMS, schema and content management           |
-| [next-sanity](https://github.com/sanity-io/next-sanity) | Sanity client + typed GROQ queries         |
-| [Tailwind CSS v4](https://tailwindcss.com) | CSS-first styling (`@theme inline`)                   |
-| [shadcn/ui](https://ui.shadcn.com) | Base UI components (`button`, `card`, `dropdown-menu`)       |
-| [next-themes](https://github.com/pacocoursey/next-themes) | Dark mode theming        |
-| [dayjs](https://day.js.org)     | Date formatting                                               |
-| [pnpm](https://pnpm.io)         | Workspace package manager                                     |
+| Technology                                                | Role                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org)                          | App Router, static generation (SSG) with ISR, Turbopack |
+| [React 19](https://react.dev)                             | UI runtime                                              |
+| [Sanity Studio v6](https://www.sanity.io)                 | Headless CMS, schema and content management             |
+| [next-sanity](https://github.com/sanity-io/next-sanity)   | Sanity client + typed GROQ queries                      |
+| [Tailwind CSS v4](https://tailwindcss.com)                | CSS-first styling (`@theme inline`)                     |
+| [shadcn/ui](https://ui.shadcn.com)                        | Base UI components (`button`, `card`, `dropdown-menu`)  |
+| [next-themes](https://github.com/pacocoursey/next-themes) | Dark mode theming                                       |
+| [dayjs](https://day.js.org)                               | Date formatting                                         |
+| [pnpm](https://pnpm.io)                                   | Workspace package manager                               |
 
 ## Getting Started
 
@@ -77,13 +77,13 @@ Open [http://localhost:3333](http://localhost:3333). The studio is a pnpm worksp
 
 ## Scripts
 
-| Command       | Description                             |
-| ------------- | --------------------------------------- |
-| `pnpm dev`    | Start the Next.js dev server            |
-| `pnpm build`  | Production build (static + ISR)         |
-| `pnpm start`  | Serve the production build              |
-| `pnpm lint`   | Run ESLint (flat config)                |
-| `pnpm studio` | Run the Sanity Studio dev server        |
+| Command       | Description                      |
+| ------------- | -------------------------------- |
+| `pnpm dev`    | Start the Next.js dev server     |
+| `pnpm build`  | Production build (static + ISR)  |
+| `pnpm start`  | Serve the production build       |
+| `pnpm lint`   | Run ESLint (flat config)         |
+| `pnpm studio` | Run the Sanity Studio dev server |
 
 ## Project Structure
 
@@ -139,15 +139,15 @@ Queries are also tagged with `blog`, so content changes can be pushed instantly 
 
 To wire it up in the Sanity dashboard (**API → Webhooks → Create webhook**):
 
-| Field      | Value                                        |
-| ---------- | -------------------------------------------- |
-| URL        | `https://your-domain.com/api/revalidate`     |
-| Method     | `POST`                                       |
-| Dataset    | Your dataset                                 |
-| Trigger on | Create, Update, Delete                       |
-| Filter     | `_type == "blog"`                            |
-| Projection | `{_type}`                                    |
-| Secret     | Same value as `SANITY_REVALIDATE_SECRET`     |
+| Field      | Value                                    |
+| ---------- | ---------------------------------------- |
+| URL        | `https://your-domain.com/api/revalidate` |
+| Method     | `POST`                                   |
+| Dataset    | Your dataset                             |
+| Trigger on | Create, Update, Delete                   |
+| Filter     | `_type == "blog"`                        |
+| Projection | `{_type}`                                |
+| Secret     | Same value as `SANITY_REVALIDATE_SECRET` |
 
 The handler returns `401` for a bad signature, `400` for a missing `_type`, and `500` if the secret is not configured.
 

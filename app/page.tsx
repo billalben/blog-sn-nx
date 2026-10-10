@@ -9,7 +9,7 @@ export default async function Home() {
 
   if (data.length === 0) {
     return (
-      <div className="my-6 text-center text-muted-foreground">
+      <div className="text-muted-foreground my-6 text-center">
         No posts yet. Check back soon.
       </div>
     );
@@ -18,7 +18,7 @@ export default async function Home() {
   return (
     <div className="my-6 grid gap-5 sm:grid-cols-2">
       {data.map((post) => (
-        <BlogCard key={post.currentSlug} post={post} />
+        <BlogCard key={post.slug} post={post} />
       ))}
     </div>
   );
